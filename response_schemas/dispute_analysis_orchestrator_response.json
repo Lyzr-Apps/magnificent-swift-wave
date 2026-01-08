@@ -1,0 +1,127 @@
+{
+  "agent_name": "Dispute Analysis Orchestrator",
+  "agent_id": "696003f75dbd567753c07b9e",
+  "agent_purpose": "manager",
+  "description": "Coordinates sub-agents to aggregate transaction data and SOP compliance findings into unified analysis report with final recommendation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "case_id": "string",
+      "analysis_summary": {
+        "transaction_findings": "string",
+        "compliance_findings": "string",
+        "risk_assessment": "string",
+        "fraud_indicators": [
+          "string"
+        ]
+      },
+      "final_recommendation": {
+        "decision": "string",
+        "confidence_level": "string",
+        "reasoning": "string",
+        "estimated_resolution_time": "string",
+        "provisional_credit_eligible": "boolean"
+      },
+      "aggregated_data": {
+        "transaction_verification": "string",
+        "policy_compliance": "string",
+        "required_actions": [
+          "string"
+        ]
+      },
+      "next_steps": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_consulted": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "case_id": "pending_case_id",
+      "analysis_summary": {
+        "transaction_findings": "Transaction Data Agent identified the disputed transaction (T98765432) on 2024-06-15 for $152.30 at UrbanTech Gadgets. Merchant history is typical, with 2 previous disputes in 47 transactions. Unusual activity was detected: there was a spike (5 transactions on the day, much higher than 1-2 typical daily), and there were rapid back-to-back, high-value purchases inconsistent with normal account patterns. Anomalies include same-day transaction spikes and a higher-than-baseline total value.",
+        "compliance_findings": "SOP Compliance Agent was unable to assess eligibility or compliance due to missing key dispute case details (such as dispute reason, type, documentation, and supporting information). Eligibility and policy compliance could not be confirmed; requested more information to proceed.",
+        "risk_assessment": "medium",
+        "fraud_indicators": [
+          "Unusually high number of same-day transactions",
+          "Back-to-back high-value purchases",
+          "Transaction timing inconsistent with account history"
+        ]
+      },
+      "final_recommendation": {
+        "decision": "pending_investigation",
+        "confidence_level": "low",
+        "reasoning": "Transaction data points to possible risk with anomalous account activity on the dispute day, but lack of full compliance/eligibility data prevents closure or approval. SOP assessment cannot proceed without necessary case details.",
+        "estimated_resolution_time": "1-2 business days (pending receipt of missing required documentation and details)",
+        "provisional_credit_eligible": false
+      },
+      "aggregated_data": {
+        "transaction_verification": "partial",
+        "policy_compliance": "needs_review",
+        "required_actions": [
+          "Obtain complete dispute case details and customer-provided documentation",
+          "Re-submit to SOP Compliance Agent once information is available",
+          "Monitor account for additional unusual activity"
+        ]
+      },
+      "next_steps": "Request detailed case summary from intake and supplemental documentation from customer. Upon receipt, reinitiate compliance review and update aggregate analysis."
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Orchestrator",
+      "timestamp": "2024-06-17T16:00:00Z",
+      "sub_agents_consulted": [
+        "Transaction Data Agent",
+        "SOP Compliance Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T19:23:03.300930",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "case_id": "pending_case_id",
+      "analysis_summary": {
+        "transaction_findings": "Transaction Data Agent identified the disputed transaction (T98765432) on 2024-06-15 for $152.30 at UrbanTech Gadgets. Merchant history is typical, with 2 previous disputes in 47 transactions. Unusual activity was detected: there was a spike (5 transactions on the day, much higher than 1-2 typical daily), and there were rapid back-to-back, high-value purchases inconsistent with normal account patterns. Anomalies include same-day transaction spikes and a higher-than-baseline total value.",
+        "compliance_findings": "SOP Compliance Agent was unable to assess eligibility or compliance due to missing key dispute case details (such as dispute reason, type, documentation, and supporting information). Eligibility and policy compliance could not be confirmed; requested more information to proceed.",
+        "risk_assessment": "medium",
+        "fraud_indicators": [
+          "Unusually high number of same-day transactions",
+          "Back-to-back high-value purchases",
+          "Transaction timing inconsistent with account history"
+        ]
+      },
+      "final_recommendation": {
+        "decision": "pending_investigation",
+        "confidence_level": "low",
+        "reasoning": "Transaction data points to possible risk with anomalous account activity on the dispute day, but lack of full compliance/eligibility data prevents closure or approval. SOP assessment cannot proceed without necessary case details.",
+        "estimated_resolution_time": "1-2 business days (pending receipt of missing required documentation and details)",
+        "provisional_credit_eligible": false
+      },
+      "aggregated_data": {
+        "transaction_verification": "partial",
+        "policy_compliance": "needs_review",
+        "required_actions": [
+          "Obtain complete dispute case details and customer-provided documentation",
+          "Re-submit to SOP Compliance Agent once information is available",
+          "Monitor account for additional unusual activity"
+        ]
+      },
+      "next_steps": "Request detailed case summary from intake and supplemental documentation from customer. Upon receipt, reinitiate compliance review and update aggregate analysis."
+    },
+    "metadata": {
+      "agent_name": "Dispute Analysis Orchestrator",
+      "timestamp": "2024-06-17T16:00:00Z",
+      "sub_agents_consulted": [
+        "Transaction Data Agent",
+        "SOP Compliance Agent"
+      ]
+    }
+  }
+}

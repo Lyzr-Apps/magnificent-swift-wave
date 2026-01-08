@@ -1,0 +1,125 @@
+{
+  "agent_name": "Transaction Data Agent",
+  "agent_id": "696003b6566bcffb7aebabaf",
+  "agent_purpose": "analyzer",
+  "description": "Retrieves and analyzes transaction data including disputed transaction details, merchant history, account patterns, and anomaly detection",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "disputed_transaction": {
+        "transaction_id": "string",
+        "date": "string",
+        "amount": "string",
+        "merchant": "string",
+        "category": "string",
+        "authorization_code": "string",
+        "status": "string"
+      },
+      "merchant_history": {
+        "total_transactions": "string",
+        "previous_disputes": "string",
+        "average_transaction_amount": "string",
+        "last_transaction_date": "string"
+      },
+      "account_activity_patterns": {
+        "transactions_same_day": "string",
+        "unusual_activity_detected": "boolean",
+        "pattern_notes": "string"
+      },
+      "sql_queries_executed": [
+        "string"
+      ],
+      "anomalies_detected": [
+        "string"
+      ],
+      "data_confidence": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "disputed_transaction": {
+        "transaction_id": "sample_txn_001",
+        "date": "2024-06-15",
+        "amount": "150.00",
+        "merchant": "Sample Electronics",
+        "category": "Electronics Purchase",
+        "authorization_code": "AUTH12345",
+        "status": "posted"
+      },
+      "merchant_history": {
+        "total_transactions": "5",
+        "previous_disputes": "1",
+        "average_transaction_amount": "142.50",
+        "last_transaction_date": "2024-06-15"
+      },
+      "account_activity_patterns": {
+        "transactions_same_day": "3",
+        "unusual_activity_detected": true,
+        "pattern_notes": "Unusual spike: 3 transactions in a single day, each above typical average. Previous history shows 1 similar dispute with this merchant."
+      },
+      "sql_queries_executed": [
+        "SELECT * FROM transactions WHERE transaction_id = 'sample_txn_001';",
+        "SELECT COUNT(*), AVG(amount), MAX(date) FROM transactions WHERE merchant = 'Sample Electronics' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');",
+        "SELECT COUNT(*) FROM transactions WHERE date = '2024-06-15' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');",
+        "SELECT COUNT(*) FROM disputes WHERE merchant = 'Sample Electronics' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');"
+      ],
+      "anomalies_detected": [
+        "High frequency of large transactions on dispute date",
+        "Previous dispute history with the same merchant"
+      ],
+      "data_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-12T15:33:21Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T19:21:39.366956",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "disputed_transaction": {
+        "transaction_id": "sample_txn_001",
+        "date": "2024-06-15",
+        "amount": "150.00",
+        "merchant": "Sample Electronics",
+        "category": "Electronics Purchase",
+        "authorization_code": "AUTH12345",
+        "status": "posted"
+      },
+      "merchant_history": {
+        "total_transactions": "5",
+        "previous_disputes": "1",
+        "average_transaction_amount": "142.50",
+        "last_transaction_date": "2024-06-15"
+      },
+      "account_activity_patterns": {
+        "transactions_same_day": "3",
+        "unusual_activity_detected": true,
+        "pattern_notes": "Unusual spike: 3 transactions in a single day, each above typical average. Previous history shows 1 similar dispute with this merchant."
+      },
+      "sql_queries_executed": [
+        "SELECT * FROM transactions WHERE transaction_id = 'sample_txn_001';",
+        "SELECT COUNT(*), AVG(amount), MAX(date) FROM transactions WHERE merchant = 'Sample Electronics' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');",
+        "SELECT COUNT(*) FROM transactions WHERE date = '2024-06-15' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');",
+        "SELECT COUNT(*) FROM disputes WHERE merchant = 'Sample Electronics' AND account_id = (SELECT account_id FROM transactions WHERE transaction_id = 'sample_txn_001');"
+      ],
+      "anomalies_detected": [
+        "High frequency of large transactions on dispute date",
+        "Previous dispute history with the same merchant"
+      ],
+      "data_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Transaction Data Agent",
+      "timestamp": "2024-06-12T15:33:21Z"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "agent_name": "SOP Compliance Agent",
+  "agent_id": "696003d5c57d451439d497f2",
+  "agent_purpose": "analyzer",
+  "description": "Evaluates dispute eligibility against SOPs, provides compliance assessment, policy applicability, required documentation, and recommendation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "eligibility_assessment": {
+        "is_eligible": "boolean",
+        "dispute_category": "string",
+        "applicable_regulation": "string",
+        "eligibility_notes": "string"
+      },
+      "applicable_policies": [
+        {
+          "policy_id": "string",
+          "policy_name": "string",
+          "policy_summary": "string",
+          "relevance": "string"
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "string",
+          "status": "string",
+          "mandatory": "boolean",
+          "description": "string"
+        }
+      ],
+      "compliance_checklist": {
+        "timeframe_compliant": "boolean",
+        "amount_threshold_met": "boolean",
+        "proper_dispute_reason": "boolean",
+        "customer_liability": "string",
+        "notes": "string"
+      },
+      "sop_recommendation": "string",
+      "reasoning": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "eligibility_assessment": {
+        "is_eligible": false,
+        "dispute_category": "Undetermined",
+        "applicable_regulation": "Undetermined",
+        "eligibility_notes": "Insufficient information provided regarding the nature of the dispute, transaction details, dispute type, and customer claim. Cannot determine eligibility without these details."
+      },
+      "applicable_policies": [
+        {
+          "policy_id": "N/A",
+          "policy_name": "N/A",
+          "policy_summary": "No policy can be identified without transaction or dispute details.",
+          "relevance": "Not applicable at this stage."
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "Dispute Form",
+          "status": "missing",
+          "mandatory": true,
+          "description": "Formal customer claim detailing dispute scenario and specifics."
+        },
+        {
+          "document_type": "Transaction Details",
+          "status": "missing",
+          "mandatory": true,
+          "description": "Evidence of transaction disputed, including date, amount, and merchant."
+        }
+      ],
+      "compliance_checklist": {
+        "timeframe_compliant": false,
+        "amount_threshold_met": false,
+        "proper_dispute_reason": false,
+        "customer_liability": "N/A",
+        "notes": "Unable to conduct compliance checks without required information."
+      },
+      "sop_recommendation": "request_more_info",
+      "reasoning": "Critical information is missing. Please provide transaction details, dispute type, and the customer\u2019s claim. This is necessary to evaluate eligibility, reference regulations, verify documentation, and ensure procedural compliance."
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-17T19:08:18Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T19:22:09.967833",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "eligibility_assessment": {
+        "is_eligible": false,
+        "dispute_category": "Undetermined",
+        "applicable_regulation": "Undetermined",
+        "eligibility_notes": "Insufficient information provided regarding the nature of the dispute, transaction details, dispute type, and customer claim. Cannot determine eligibility without these details."
+      },
+      "applicable_policies": [
+        {
+          "policy_id": "N/A",
+          "policy_name": "N/A",
+          "policy_summary": "No policy can be identified without transaction or dispute details.",
+          "relevance": "Not applicable at this stage."
+        }
+      ],
+      "required_documentation": [
+        {
+          "document_type": "Dispute Form",
+          "status": "missing",
+          "mandatory": true,
+          "description": "Formal customer claim detailing dispute scenario and specifics."
+        },
+        {
+          "document_type": "Transaction Details",
+          "status": "missing",
+          "mandatory": true,
+          "description": "Evidence of transaction disputed, including date, amount, and merchant."
+        }
+      ],
+      "compliance_checklist": {
+        "timeframe_compliant": false,
+        "amount_threshold_met": false,
+        "proper_dispute_reason": false,
+        "customer_liability": "N/A",
+        "notes": "Unable to conduct compliance checks without required information."
+      },
+      "sop_recommendation": "request_more_info",
+      "reasoning": "Critical information is missing. Please provide transaction details, dispute type, and the customer\u2019s claim. This is necessary to evaluate eligibility, reference regulations, verify documentation, and ensure procedural compliance."
+    },
+    "metadata": {
+      "agent_name": "SOP Compliance Agent",
+      "timestamp": "2024-06-17T19:08:18Z"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "agent_name": "Resolution Presenter Agent",
+  "agent_id": "696004295e0239738a83678b",
+  "agent_purpose": "assistant",
+  "description": "Presents customer-friendly dispute resolution decision with explanation, financial impact, next steps, and appeal information",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "case_id": "string",
+      "decision": {
+        "outcome": "string",
+        "outcome_label": "string",
+        "decision_date": "string"
+      },
+      "customer_explanation": {
+        "summary": "string",
+        "detailed_reasoning": "string",
+        "key_factors": [
+          "string"
+        ]
+      },
+      "financial_impact": {
+        "credit_amount": "string",
+        "credit_timeline": "string",
+        "provisional_credit": "boolean"
+      },
+      "next_steps": [
+        {
+          "step_number": "number",
+          "action": "string",
+          "deadline": "string",
+          "optional": "boolean"
+        }
+      ],
+      "contact_information": {
+        "support_available": "boolean",
+        "contact_method": "string",
+        "business_hours": "string"
+      },
+      "appeal_information": {
+        "appeal_available": "boolean",
+        "appeal_deadline": "string",
+        "appeal_process": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "case_id": "123456789",
+      "decision": {
+        "outcome": "approved",
+        "outcome_label": "Dispute Approved",
+        "decision_date": "2024-06-17"
+      },
+      "customer_explanation": {
+        "summary": "Your dispute has been approved and the funds will be credited back to your account.",
+        "detailed_reasoning": "After a thorough review, we found that your claim was valid based on supporting documentation and transaction details. As a result, we are refunding the disputed amount to your account.",
+        "key_factors": [
+          "Supporting documentation provided",
+          "Transaction not authorized by account holder",
+          "Merchant unable to verify the charge"
+        ]
+      },
+      "financial_impact": {
+        "credit_amount": "$150.00",
+        "credit_timeline": "Within 2-3 business days",
+        "provisional_credit": false
+      },
+      "next_steps": [
+        {
+          "step_number": 1,
+          "action": "No further action is required from you at this time.",
+          "deadline": "N/A",
+          "optional": false
+        }
+      ],
+      "contact_information": {
+        "support_available": true,
+        "contact_method": "phone/email/chat",
+        "business_hours": "Mon-Fri, 8am-8pm"
+      },
+      "appeal_information": {
+        "appeal_available": true,
+        "appeal_deadline": "2024-07-17",
+        "appeal_process": "If you have new information or disagree with the outcome, please contact us through your preferred method within 30 days to request an appeal."
+      }
+    },
+    "metadata": {
+      "agent_name": "Resolution Presenter Agent",
+      "timestamp": "2024-06-17T14:35:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T19:23:37.724423",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "case_id": "123456789",
+      "decision": {
+        "outcome": "approved",
+        "outcome_label": "Dispute Approved",
+        "decision_date": "2024-06-17"
+      },
+      "customer_explanation": {
+        "summary": "Your dispute has been approved and the funds will be credited back to your account.",
+        "detailed_reasoning": "After a thorough review, we found that your claim was valid based on supporting documentation and transaction details. As a result, we are refunding the disputed amount to your account.",
+        "key_factors": [
+          "Supporting documentation provided",
+          "Transaction not authorized by account holder",
+          "Merchant unable to verify the charge"
+        ]
+      },
+      "financial_impact": {
+        "credit_amount": "$150.00",
+        "credit_timeline": "Within 2-3 business days",
+        "provisional_credit": false
+      },
+      "next_steps": [
+        {
+          "step_number": 1,
+          "action": "No further action is required from you at this time.",
+          "deadline": "N/A",
+          "optional": false
+        }
+      ],
+      "contact_information": {
+        "support_available": true,
+        "contact_method": "phone/email/chat",
+        "business_hours": "Mon-Fri, 8am-8pm"
+      },
+      "appeal_information": {
+        "appeal_available": true,
+        "appeal_deadline": "2024-07-17",
+        "appeal_process": "If you have new information or disagree with the outcome, please contact us through your preferred method within 30 days to request an appeal."
+      }
+    },
+    "metadata": {
+      "agent_name": "Resolution Presenter Agent",
+      "timestamp": "2024-06-17T14:35:00Z"
+    }
+  }
+}
